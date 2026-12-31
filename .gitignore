@@ -14,3 +14,7 @@
 !/extract.py
 !/tests/test_extract.py
 !/docs/direct.md
+!/docs/sphere.png
+!/examples/sphere/SphereDemo.java
+!/examples/sphere/compare.py
+!/examples/sphere/README.md

@@ -2,6 +2,18 @@
 
 Read a solved 3D COMSOL model directly and export a numerical CSV and PNG maps from the same sample points. Choose an XY, XZ or YZ plane. The Python demos and CSV reader work without COMSOL.
 
+## Dielectric sphere in a uniform electric field
+
+![COMSOL field map of a dielectric sphere with bright poles and a comparison of the axial samples with the analytical solution](docs/sphere.png)
+
+The left panel shows an XZ slice extracted directly from a solved COMSOL model. The dashed line marks the axis sampled on the right. The field weakens inside the sphere and increases near its poles.
+
+For this synthetic sphere with relative permittivity 4, the expected field at the centre is half the applied field. COMSOL gave **0.50007 E₀**. The largest sampled magnitude on the 241 × 241 grid was **1.997 E₀**.
+
+[Reproduce the sphere example and check the numerical errors](examples/sphere/README.md)
+
+## Python example without COMSOL
+
 ![Two synthetic Gaussian spots shown as field magnitude and normalised squared field](docs/spots.png)
 
 The two spots come from a mathematical function. At the centre of each spot the field is about twice the reference amplitude, so the normalised squared field is about four. Each panel has its own colour scale.
