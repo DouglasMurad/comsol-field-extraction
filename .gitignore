@@ -9,3 +9,8 @@
 !/docs/guide.md
 !/docs/spots.png
 !/tests/test_fields.py
+
+!/Plane.java
+!/extract.py
+!/tests/test_extract.py
+!/docs/direct.md

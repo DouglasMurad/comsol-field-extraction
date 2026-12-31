@@ -29,7 +29,9 @@ The spot example adds two Gaussian amplitudes. The fringe example uses an absolu
 
 The reference is a scalar amplitude. Keep the same amplitude convention for the sample and reference. Values are squared point by point. For comparisons across maps check the colour bars, since the plotting range follows each panel's maximum. The CSV stores the numerical values independently of the colours.
 
-## Experimental native export
+## Legacy PNG-only export (experimental)
+
+For numerical data directly from a solved model, use [extract.py](direct.md).
 
 Use a trusted local copy of a solved 3D model. Install MPh in a compatible Python environment with access to COMSOL and a valid licence.
 

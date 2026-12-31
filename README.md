@@ -1,6 +1,6 @@
 # COMSOL Field Extraction
 
-Turn a rectangular grid of electric-field magnitudes into a labelled map and a table of normalised values. The examples run on Python alone. An experimental adapter can also export an XY cut plane from a solved COMSOL model.
+Read a solved 3D COMSOL model directly and export a numerical CSV and PNG maps from the same sample points. Choose an XY, XZ or YZ plane. The Python demos and CSV reader work without COMSOL.
 
 ![Two synthetic Gaussian spots shown as field magnitude and normalised squared field](docs/spots.png)
 
@@ -18,7 +18,19 @@ python fields.py demo --case fringes --out results/fringes
 
 Open **results/spots/map.png**. Each example also writes **input.csv** and **fields.csv**. Both examples use a reference amplitude of 1 V/m. Pick a fresh output folder for every run.
 
-## Process a COMSOL export
+## Extract directly from a solved model
+
+Install the Python requirements above. For Windows batch mode, point --bin at your COMSOL win64 directory. This example samples an XZ slice through a synthetic capacitor with a geometry length unit of µm.
+
+~~~powershell
+python extract.py capacitor.mph --bin "C:\path\to\win64" --dataset dset1 --field es.normE --unit um --plane xz --offset 0.5 --bounds 0.1 0.9 0.1 0.9 --shape 9 7 --reference 1000000 --out results/capacitor
+~~~
+
+Each model gets its own folder with **fields.csv** and a PNG per quantity. The extractor reads saved solutions without calling solve or save. It rejects mismatched coordinates. For multiple models, list their paths before the options.
+
+[Direct extraction guide and live COMSOL validation](docs/direct.md)
+
+## Process an existing CSV export
 
 Export one plane at one solution as a comma-separated rectangular grid. Use exactly three numeric columns in this order.
 
@@ -44,13 +56,14 @@ flowchart TD
     B[CSV export] --> C
     C --> D[Normalise squared field]
     D --> E[map.png and fields.csv]
-    F[Solved MPH model] --> G[Experimental COMSOL cut plane]
-    G --> H[plane.png]
+    F[Solved MPH model] --> G[Interpolate plane in COMSOL]
+    G --> H[Check sample coordinates]
+    H --> I[fields.csv and PNG maps]
 ~~~
 
-## Direct MPH export (experimental)
+## Validation and other modes
 
-This optional command uses a local COMSOL installation and the Python MPh package. It exports a PNG for one expression. The model stays on your computer. The adapter has mock test coverage for cleanup after a dataset error. Live COMSOL export has yet to be verified.
+Windows batch extraction was tested on synthetic models solved in COMSOL. The optional MPh backend and automatic outer wavelength selection still need live validation. The older **fields.py mph** command remains available for COMSOL-rendered PNGs only.
 
 [Read the setup guide, sampling limits and output definitions](docs/guide.md)
 
