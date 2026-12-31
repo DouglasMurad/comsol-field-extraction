@@ -1,0 +1,11 @@
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/.github/workflows/tests.yml
+!/fields.py
+!/requirements.txt
+!/README.md
+!/docs/guide.md
+!/docs/spots.png
+!/tests/test_fields.py
